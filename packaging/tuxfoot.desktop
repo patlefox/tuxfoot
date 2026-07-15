@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=TuxFoot
+GenericName=Football 3D
+Comment=Jeu de football 3D avec Tux, la mascotte Linux
+Comment[en]=3D football game with Tux, the Linux mascot
+Exec=tuxfoot
+Icon=tuxfoot
+Terminal=false
+Categories=Game;SportsGame;
+Keywords=football;soccer;tux;sport;game;

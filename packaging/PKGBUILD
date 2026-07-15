@@ -1,0 +1,28 @@
+# Maintainer: Patrick Fox <patrick.fox@laposte.net>
+pkgname=tuxfoot
+# Version lue automatiquement depuis CMakeLists.txt (source unique de vérité) :
+# plus besoin de la modifier ici à chaque incrément.
+pkgver="$(grep -oP 'project\(TuxFoot VERSION \K[0-9.]+' "${startdir:-.}/CMakeLists.txt" 2>/dev/null || echo 0.0.0)"
+pkgrel=1
+pkgdesc="Jeu de football 3D avec Tux, la mascotte Linux (Qt 6 / Qt Quick 3D)"
+arch=('x86_64')
+url="https://libre-expert.fr"
+license=('MIT')
+depends=('qt6-base' 'qt6-declarative' 'qt6-quick3d' 'qt6-multimedia')
+makedepends=('cmake' 'ninja' 'qt6-tools')
+
+# PKGBUILD prévu pour être lancé depuis la racine du projet (dossier tuxfoot/),
+# où se trouvent CMakeLists.txt et les sources :  makepkg -si
+build() {
+    rm -rf "$startdir/build-arch"
+    cmake -B "$startdir/build-arch" -S "$startdir" -G Ninja \
+        -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_INSTALL_PREFIX=/usr
+    cmake --build "$startdir/build-arch"
+}
+
+package() {
+    DESTDIR="$pkgdir" cmake --install "$startdir/build-arch"
+    install -Dm644 "$startdir/LICENSE" \
+        "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}

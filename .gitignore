@@ -1,0 +1,23 @@
+# Dossiers de build
+/build/
+/build-*/
+CMakeCache.txt
+CMakeFiles/
+
+# Paquets générés
+*.deb
+*.pkg.tar.zst
+*.pkg.tar.xz
+
+# Artefacts makepkg (à la racine)
+/pkg/
+/PKGBUILD
+
+# Qt Creator
+*.user
+.qtcreator/
+
+# Divers
+*.o
+*.so
+*.autosave

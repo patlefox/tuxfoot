@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.libre_expert.TuxFoot</id>
+
+  <name>TuxFoot</name>
+  <summary>3D football game with Tux, the Linux mascot</summary>
+
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+
+  <developer id="com.libre_expert">
+    <name>Patrick Fox (LIBRE EXPERT)</name>
+  </developer>
+
+  <description>
+    <p>
+      TuxFoot is a fast, arcade-style 3D football game where the players are
+      Tux, the Linux mascot. Play with the keyboard, one or two players on the
+      same screen, against a tactical AI with three difficulty levels.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>11 vs 11 matches in a 4-4-2 formation with team AI</li>
+      <li>1 player, 2-player cooperative or 2-player versus modes</li>
+      <li>Adaptive TV-style camera, goal celebrations and half-time</li>
+      <li>Configurable controls, team names and match duration</li>
+      <li>Interface localized in 16 European languages</li>
+    </ul>
+  </description>
+
+  <launchable type="desktop-id">com.libre_expert.TuxFoot.desktop</launchable>
+
+  <url type="homepage">https://libre-expert.com</url>
+  <url type="bugtracker">https://github.com/patlefox/tuxfoot/issues</url>
+  <url type="vcs-browser">https://github.com/patlefox/tuxfoot</url>
+
+  <!-- TODO : ajoute une capture PNG dans docs/ du dépôt (au moins une). -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>A match in progress</caption>
+      <image>https://raw.githubusercontent.com/patlefox/tuxfoot/main/docs/screenshot1.png</image>
+    </screenshot>
+  </screenshots>
+
+  <content_rating type="oars-1.1"/>
+
+  <releases>
+    <release version="0.10.2" date="2026-07-15">
+      <description>
+        <p>Menu adapté aux basses résolutions, ballon réaliste, dépendances
+        Debian/Ubuntu complètes.</p>
+      </description>
+    </release>
+  </releases>
+</component>

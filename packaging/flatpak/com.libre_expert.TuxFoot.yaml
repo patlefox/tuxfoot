@@ -1,0 +1,41 @@
+id: com.libre_expert.TuxFoot
+runtime: org.kde.Platform
+runtime-version: '6.8'
+sdk: org.kde.Sdk
+command: tuxfoot
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri            # accès GPU (rendu 3D)
+  - --socket=pulseaudio     # son
+  - --share=ipc
+
+modules:
+  - name: tuxfoot
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+    sources:
+      - type: git
+        url: https://github.com/patlefox/tuxfoot.git
+        tag: v0.10.2
+        # TODO : colle ici le sha1 exact du tag (affiché par github-upload.sh)
+        # commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx   # requis par Flathub
+    post-install:
+      # Fichiers nommés à l'identifiant applicatif (exigé par Flathub).
+      - install -Dm644 packaging/flatpak/com.libre_expert.TuxFoot.metainfo.xml
+          -t ${FLATPAK_DEST}/share/metainfo/
+      - install -Dm644 packaging/flatpak/com.libre_expert.TuxFoot.desktop
+          -t ${FLATPAK_DEST}/share/applications/
+      - install -Dm644 icons/tuxfoot.png
+          ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/com.libre_expert.TuxFoot.png
+      - install -Dm644 icons/tuxfoot-256.png
+          ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/com.libre_expert.TuxFoot.png
+      - install -Dm644 icons/tuxfoot-128.png
+          ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/com.libre_expert.TuxFoot.png
+      # On retire les fichiers non préfixés installés par CMake.
+      - rm -f ${FLATPAK_DEST}/share/applications/tuxfoot.desktop
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/tuxfoot.png
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/tuxfoot.png
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/tuxfoot.png
