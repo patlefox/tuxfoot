@@ -34,11 +34,14 @@
   <url type="bugtracker">https://github.com/patlefox/tuxfoot/issues</url>
   <url type="vcs-browser">https://github.com/patlefox/tuxfoot</url>
 
-  <!-- TODO : ajoute une capture PNG dans docs/ du dépôt (au moins une). -->
   <screenshots>
     <screenshot type="default">
-      <caption>A match in progress</caption>
+      <caption>An 11-vs-11 match in the stadium</caption>
       <image>https://raw.githubusercontent.com/patlefox/tuxfoot/main/docs/screenshot1.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Main menu: modes, AI difficulty and options</caption>
+      <image>https://raw.githubusercontent.com/patlefox/tuxfoot/main/docs/screenshot2.png</image>
     </screenshot>
   </screenshots>
 
