@@ -1,4 +1,4 @@
-# TuxFoot — v0.10.2
+# TuxFoot — v0.10.3
 
 Jeu de football 3D avec Tux, la mascotte Linux. Écrit en **C++ / Qt 6 / Qt Quick 3D**, jouable au clavier (1 ou 2 joueurs) avec une IA. Licence **MIT** (voir [`LICENSE`](LICENSE)).
 

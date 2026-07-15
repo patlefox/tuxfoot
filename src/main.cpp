@@ -24,13 +24,17 @@ int main(int argc, char *argv[])
     SceneBridge bridge(&world);
     GameLoop loop(&world, &bridge);
 
-    QQmlApplicationEngine engine;
-
     // Localisation (langue du système, repli anglais), exposée sous "i18n".
     Localization i18n;
 
     // Configuration des touches (JSON), exposée sous "keys".
     KeyConfig keyConfig(&world);
+
+    // Le moteur QML est déclaré EN DERNIER : il sera donc détruit EN PREMIER à
+    // la fermeture, avant les objets qu'il expose (game, i18n, keys). Sinon, à
+    // l'extinction, ces objets seraient détruits alors que QML les référence
+    // encore → "TypeError: Cannot read property … of null".
+    QQmlApplicationEngine engine;
 
     // Le pont est exposé à QML sous le nom "game".
     engine.rootContext()->setContextProperty("game", &bridge);

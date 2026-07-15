@@ -13,6 +13,11 @@ CMakeFiles/
 /pkg/
 /PKGBUILD
 
+# Flatpak — artefacts de build (des milliers de fichiers, ralentit Qt Creator)
+**/.flatpak-builder/
+/packaging/flatpak/repo/
+/packaging/flatpak/builddir/
+
 # Qt Creator
 *.user
 .qtcreator/

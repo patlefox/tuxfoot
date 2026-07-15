@@ -1,6 +1,6 @@
 id: com.libre_expert.TuxFoot
 runtime: org.kde.Platform
-runtime-version: '6.8'
+runtime-version: '6.11'
 sdk: org.kde.Sdk
 command: tuxfoot
 
@@ -19,8 +19,9 @@ modules:
     sources:
       - type: git
         url: https://github.com/patlefox/tuxfoot.git
-        tag: v0.10.2
-        commit: 52b9ce88a6d02b09973a784f2fdfab8f88d9e196
+        tag: v0.10.3
+        # TODO : colle le sha1 du tag v0.10.3 (affiché par github-upload.sh)
+        # commit: xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
     post-install:
       # Fichiers nommés à l'identifiant applicatif (exigé par Flathub).
       - install -Dm644 packaging/flatpak/com.libre_expert.TuxFoot.metainfo.xml
