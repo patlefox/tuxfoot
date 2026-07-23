@@ -30,7 +30,7 @@
 
   <launchable type="desktop-id">com.libre_expert.TuxFoot.desktop</launchable>
 
-  <url type="homepage">https://libre-expert.com</url>
+  <url type="homepage">https://www.libre-expert.pro</url>
   <url type="bugtracker">https://github.com/patlefox/tuxfoot/issues</url>
   <url type="vcs-browser">https://github.com/patlefox/tuxfoot</url>
 
@@ -48,10 +48,15 @@
   <content_rating type="oars-1.1"/>
 
   <releases>
+    <release version="0.10.3" date="2026-07-15">
+      <description>
+        <p>Bug fixes and minor improvements.</p>
+      </description>
+    </release>
     <release version="0.10.2" date="2026-07-15">
       <description>
-        <p>Menu adapté aux basses résolutions, ballon réaliste, dépendances
-        Debian/Ubuntu complètes.</p>
+        <p>Menu adapted to low resolutions, realistic ball, complete
+        Debian/Ubuntu dependencies.</p>
       </description>
     </release>
   </releases>
