@@ -1,4 +1,4 @@
-id: pro.libre_expert.TuxFoot
+id: io.github.patlefox.TuxFoot
 runtime: org.kde.Platform
 runtime-version: '6.11'
 sdk: org.kde.Sdk
@@ -23,16 +23,16 @@ modules:
         commit: 4148155624dc485c7a47f518694729c7e5b66fe1
     post-install:
       # Fichiers nommés à l'identifiant applicatif (exigé par Flathub).
-      - install -Dm644 packaging/flatpak/pro.libre_expert.TuxFoot.metainfo.xml
+      - install -Dm644 packaging/flatpak/io.github.patlefox.TuxFoot.metainfo.xml
           -t ${FLATPAK_DEST}/share/metainfo/
-      - install -Dm644 packaging/flatpak/pro.libre_expert.TuxFoot.desktop
+      - install -Dm644 packaging/flatpak/io.github.patlefox.TuxFoot.desktop
           -t ${FLATPAK_DEST}/share/applications/
       - install -Dm644 icons/tuxfoot.png
-          ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/pro.libre_expert.TuxFoot.png
+          ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.patlefox.TuxFoot.png
       - install -Dm644 icons/tuxfoot-256.png
-          ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/pro.libre_expert.TuxFoot.png
+          ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.patlefox.TuxFoot.png
       - install -Dm644 icons/tuxfoot-128.png
-          ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/pro.libre_expert.TuxFoot.png
+          ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.patlefox.TuxFoot.png
       # On retire les fichiers non préfixés installés par CMake.
       - rm -f ${FLATPAK_DEST}/share/applications/tuxfoot.desktop
       - rm -f ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/tuxfoot.png

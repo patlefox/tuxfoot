@@ -1,0 +1,53 @@
+# Manifest de TEST LOCAL uniquement — NE PAS soumettre à Flathub.
+# Il construit ton dossier de travail (source "dir") au lieu du tag Git,
+# ce qui permet de valider les renommages/metainfo avant de figer un tag.
+id: io.github.patlefox.TuxFoot
+runtime: org.kde.Platform
+runtime-version: '6.11'
+sdk: org.kde.Sdk
+command: tuxfoot
+
+finish-args:
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri            # accès GPU (rendu 3D)
+  - --socket=pulseaudio     # son
+  - --share=ipc
+
+modules:
+  - name: tuxfoot
+    buildsystem: cmake-ninja
+    config-opts:
+      - -DCMAKE_BUILD_TYPE=Release
+    sources:
+      # Construit le dépôt local (répertoire racine du projet), fichiers
+      # de travail inclus — donc les fichiers pro.libre_expert.* renommés.
+      # On ignore les dossiers de build (dont build-deb-docker, appartenant
+      # à root, qui provoquait "Permission non accordée").
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - .flatpak-builder
+          - build
+          - build-arch
+          - build-flatpak
+          - build-local
+          - build-deb-docker
+          - builddir
+          - pkg
+    post-install:
+      - install -Dm644 packaging/flatpak/io.github.patlefox.TuxFoot.metainfo.xml
+          -t ${FLATPAK_DEST}/share/metainfo/
+      - install -Dm644 packaging/flatpak/io.github.patlefox.TuxFoot.desktop
+          -t ${FLATPAK_DEST}/share/applications/
+      - install -Dm644 icons/tuxfoot.png
+          ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/io.github.patlefox.TuxFoot.png
+      - install -Dm644 icons/tuxfoot-256.png
+          ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/io.github.patlefox.TuxFoot.png
+      - install -Dm644 icons/tuxfoot-128.png
+          ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/io.github.patlefox.TuxFoot.png
+      - rm -f ${FLATPAK_DEST}/share/applications/tuxfoot.desktop
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/512x512/apps/tuxfoot.png
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/256x256/apps/tuxfoot.png
+      - rm -f ${FLATPAK_DEST}/share/icons/hicolor/128x128/apps/tuxfoot.png

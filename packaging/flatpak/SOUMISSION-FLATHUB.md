@@ -1,13 +1,13 @@
 # Soumettre TuxFoot à Flathub
 
-Guide pas-à-pas. App ID : `pro.libre_expert.TuxFoot`. Manifest :
-`packaging/flatpak/pro.libre_expert.TuxFoot.yaml`.
+Guide pas-à-pas. App ID : `io.github.patlefox.TuxFoot`. Manifest :
+`packaging/flatpak/io.github.patlefox.TuxFoot.yaml`.
 
 ---
 
 ## 0. App ID et vérification
 
-L'App ID est `pro.libre_expert.TuxFoot`, qui correspond en DNS inversé au
+L'App ID est `io.github.patlefox.TuxFoot`, qui correspond en DNS inversé au
 domaine `libre-expert.pro` — celui que tu possèdes. C'est cohérent et prêt pour
 la revue Flathub.
 
@@ -37,10 +37,10 @@ cd ~/Documents/PROJETS/tuxfoot
 
 # Build propre depuis le manifest
 flatpak run org.flatpak.Builder --force-clean --install --user \
-  build-flathub packaging/flatpak/pro.libre_expert.TuxFoot.yaml
+  build-flathub packaging/flatpak/io.github.patlefox.TuxFoot.yaml
 
 # Lancer pour vérifier
-flatpak run pro.libre_expert.TuxFoot
+flatpak run io.github.patlefox.TuxFoot
 ```
 
 ### Passer le linter (obligatoire pour être accepté)
@@ -48,11 +48,11 @@ flatpak run pro.libre_expert.TuxFoot
 ```bash
 # Le manifest
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder \
-  manifest packaging/flatpak/pro.libre_expert.TuxFoot.yaml
+  manifest packaging/flatpak/io.github.patlefox.TuxFoot.yaml
 
 # Le metainfo
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder \
-  appstream packaging/flatpak/pro.libre_expert.TuxFoot.metainfo.xml
+  appstream packaging/flatpak/io.github.patlefox.TuxFoot.metainfo.xml
 
 # Le dépôt construit
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder \
@@ -96,13 +96,13 @@ La soumission se fait par une PR sur le dépôt **`flathub/flathub`**, branche
 git clone https://github.com/patlefox/flathub.git
 cd flathub
 git checkout new-pr
-git checkout -b pro.libre_expert.TuxFoot
+git checkout -b io.github.patlefox.TuxFoot
 ```
 
 3. Copie le manifest (et `flathub.json` si tu le gardes) **à la racine** :
 
 ```bash
-cp ~/Documents/PROJETS/tuxfoot/packaging/flatpak/pro.libre_expert.TuxFoot.yaml .
+cp ~/Documents/PROJETS/tuxfoot/packaging/flatpak/io.github.patlefox.TuxFoot.yaml .
 cp ~/Documents/PROJETS/tuxfoot/packaging/flatpak/flathub.json .   # optionnel
 ```
 
@@ -113,20 +113,20 @@ cp ~/Documents/PROJETS/tuxfoot/packaging/flatpak/flathub.json .   # optionnel
 4. Commit et pousse :
 
 ```bash
-git add pro.libre_expert.TuxFoot.yaml flathub.json
-git commit -m "Add pro.libre_expert.TuxFoot"
-git push origin pro.libre_expert.TuxFoot
+git add io.github.patlefox.TuxFoot.yaml flathub.json
+git commit -m "Add io.github.patlefox.TuxFoot"
+git push origin io.github.patlefox.TuxFoot
 ```
 
 5. Ouvre la PR **vers `flathub/flathub` branche `new-pr`** (pas `master`).
    Un bot (`flathubbot`) va tenter le build ; tu peux relancer avec un
-   commentaire `bot, build pro.libre_expert.TuxFoot`.
+   commentaire `bot, build io.github.patlefox.TuxFoot`.
 
 ---
 
 ## 4. Après acceptation
 
-- Flathub crée un dépôt dédié `flathub/pro.libre_expert.TuxFoot` dont tu es
+- Flathub crée un dépôt dédié `flathub/io.github.patlefox.TuxFoot` dont tu es
   mainteneur.
 - Les mises à jour futures = PR sur **ce** dépôt (bump du `tag` + `commit`).
 - Pense au badge **Verified** : https://flathub.org/apps/verification (selon
@@ -138,10 +138,10 @@ git push origin pro.libre_expert.TuxFoot
 
 | Fichier | Rôle | À la racine du fork Flathub |
 |---|---|---|
-| `pro.libre_expert.TuxFoot.yaml` | Manifest de build | oui |
+| `io.github.patlefox.TuxFoot.yaml` | Manifest de build | oui |
 | `flathub.json` | Config Flathub (ici : x86_64 uniquement) | oui (optionnel) |
-| `pro.libre_expert.TuxFoot.metainfo.xml` | Métadonnées AppStream | reste dans le dépôt du projet |
-| `pro.libre_expert.TuxFoot.desktop` | Lanceur | reste dans le dépôt du projet |
+| `io.github.patlefox.TuxFoot.metainfo.xml` | Métadonnées AppStream | reste dans le dépôt du projet |
+| `io.github.patlefox.TuxFoot.desktop` | Lanceur | reste dans le dépôt du projet |
 
 ### Note sur `flathub.json`
 
