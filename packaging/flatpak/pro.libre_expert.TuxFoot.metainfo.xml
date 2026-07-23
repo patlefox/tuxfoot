@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>com.libre_expert.TuxFoot</id>
+  <id>pro.libre_expert.TuxFoot</id>
 
   <name>TuxFoot</name>
   <summary>3D football game with Tux, the Linux mascot</summary>
@@ -8,7 +8,7 @@
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>MIT</project_license>
 
-  <developer id="com.libre_expert">
+  <developer id="pro.libre_expert">
     <name>Patrick Fox (LIBRE EXPERT)</name>
   </developer>
 
@@ -28,7 +28,7 @@
     </ul>
   </description>
 
-  <launchable type="desktop-id">com.libre_expert.TuxFoot.desktop</launchable>
+  <launchable type="desktop-id">pro.libre_expert.TuxFoot.desktop</launchable>
 
   <url type="homepage">https://www.libre-expert.pro</url>
   <url type="bugtracker">https://github.com/patlefox/tuxfoot/issues</url>
